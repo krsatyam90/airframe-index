@@ -1,0 +1,22 @@
+name: Archive checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - run: pip install -r requirements.txt playwright
+      - run: python -m unittest -v
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m uvicorn app:app &
+          trap 'kill $!' EXIT
+          curl --retry 40 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8000/scopes
+          python smoke.py

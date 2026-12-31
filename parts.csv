@@ -1,0 +1,7 @@
+key,name,aliases,system,description
+FL,Left flaperon,FLPRN LH|LH flaperon|flaperon L/H|flaperon|flprn,Flight controls,The left wing panel appears as the shaded section on the port side of the demo wing.
+FR,Right flaperon,FLPRN RH|RH flaperon|flaperon R/H|flaperon|flprn,Flight controls,The right wing panel is the starboard counterpart of the left flaperon.
+SP,Spoiler panel,SPLR|spoiler,Flight controls,The upper surface panel is indexed under the lift dump group.
+SL,Leading edge slat,SLT|slat,High lift,The narrow strip follows the forward edge of the sample wing.
+EL,Elevator,ELEV|pitch panel,Flight controls,The rear horizontal tail panel is grouped with pitch controls.
+RD,Rudder,RDR|yaw panel,Flight controls,The vertical tail panel is listed in the directional control group.

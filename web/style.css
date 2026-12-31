@@ -1,0 +1,40 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f0f1fa;color:#191e3d;font:16px/1.55 system-ui,sans-serif}
+header{background:radial-gradient(ellipse at top right,#433b78,transparent 65%),#161a36;color:white}
+nav,section,main{width:min(1120px,92%);margin:auto}
+nav,nav b,.tools,.head{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+nav{padding:21px 0;border-bottom:1px solid #ffffff2b}
+nav b{font-size:20px;letter-spacing:-.6px}
+nav span,.tools{color:#dddff7;font-size:14px}
+section{padding:32px 0 24px}
+small,dt{font:700 12px/1.6 monospace;letter-spacing:1.4px;text-transform:uppercase;color:#58568a}
+header small{color:#63efcf}
+h1,h2,h3{margin:0 0 18px;letter-spacing:-.04em;line-height:1.25}
+h1{font-size:clamp(32px,4vw,48px);margin:6px 0 22px}
+h2{font-size:30px}
+form{display:grid;grid-template-columns:1fr .75fr 2.6fr .85fr;align-items:end;gap:12px}
+form label{font-size:14px;color:#dddff7;min-width:0}
+button,select,input{font:inherit;cursor:pointer;border:0;border-radius:9px;color:inherit}
+form select,input,form button{display:block;width:100%;margin-top:6px;background:white;color:#171b36;font-size:16px;padding:0 14px;height:50px}
+input{cursor:text}
+input[hidden]{display:none}
+button{background:#e9e6ff;padding:10px 16px;font-weight:650}
+form button{background:#63efcf}
+button:hover{filter:brightness(.92)}
+.tools{margin-top:16px}
+.tools button,.tools select{background:#ffffff10;color:white;border:1px solid #ffffff40;padding:6px 10px}
+option{color:#171b36;background:white}
+#warning{padding:10px 16px;background:#fff0ce;color:#704507;border-radius:9px;margin:22px 0;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article,details{background:white;border:1px solid #dfe0ef;border-radius:16px;padding:24px;margin-bottom:16px;min-width:0;overflow-wrap:anywhere}
+article img,details img{width:100%;display:block}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 0}
+dd{margin:0;font-weight:650}
+p{color:#424864}
+summary{cursor:pointer;font-weight:600}
+details{padding:15px 20px;margin-bottom:8px}
+a{color:#5041af}
+.trace{font:13px/2 monospace;color:#4c5171;margin-bottom:14px}
+.choice{margin:6px 10px 6px 0}
+main{padding-bottom:60px}
+@media(max-width:760px){form{grid-template-columns:1fr 1fr}form label:last-of-type,form button{grid-column:1/-1}.grid{display:block}article{padding:18px}nav span{font-size:12px}.tools{font-size:13px}}
