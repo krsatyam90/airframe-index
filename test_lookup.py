@@ -53,3 +53,14 @@ class Lookup(unittest.TestCase):
         self.assertEqual(client.post(route, content=b"broken").status_code, 422)
         self.assertEqual(client.post(route+"&q=flaperon").json()["status"], "choose")
         self.assertEqual(client.post("/lookup?model=bad&rev=B&q=C21").status_code, 404)
+
+    @patch.dict("os.environ", OLLAMA_MODEL="test")
+    @patch("writer.httpx.Client")
+    def test_model_cannot_invent_citations(self, client_class):
+        response = client_class.return_value.__enter__.return_value.post.return_value
+        for ids, expected in [("[0]", "Local language model"), ("[99]", "TF-IDF extraction"),
+                              ("[-1]", "TF-IDF extraction"), ('["fake"]', "TF-IDF extraction")]:
+            response.json.return_value = {"response": '{"evidence":' + ids + '}'}
+            result = desk.run("787-8", "B", "FLPRN LH")
+            self.assertEqual(result["mode"], expected)
+            self.assertIn("port side", result["answer"])

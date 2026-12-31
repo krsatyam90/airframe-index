@@ -82,6 +82,7 @@ function render(data) {
 async function run(image) {
   const current = ++sequence;
   const params = new URLSearchParams({model:model.value, rev:rev.value, compare:compare.value});
+  if (!image && !q.value.trim()) { out.textContent = "Enter a name or identifier."; return; }
   if (!image) params.set('q', q.value);
   out.textContent = image ? 'Reading image…' : 'Searching…';
   try {

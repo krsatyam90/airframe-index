@@ -15,5 +15,7 @@ with sync_playwright() as engine:
         page.locator("summary").last.click()
         expect(page.locator("details").last.locator("img")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.set_input_files("#file", "example.png")
+        expect(page.locator("h2")).to_have_text("Left flaperon", timeout=15000)
         page.close()
     browser.close()

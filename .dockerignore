@@ -1,0 +1,9 @@
+*
+!web/
+!agents.py
+!documents.py
+!sample.py
+!writer.py
+!app.py
+!parts.csv
+!requirements.txt

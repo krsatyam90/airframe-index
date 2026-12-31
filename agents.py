@@ -4,6 +4,7 @@ from difflib import SequenceMatcher
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from writer import plan
 from documents import cited, ingest, normal, ocr, visual
 
 FIELDS = ("number", "drawing", "callout")
@@ -30,6 +31,9 @@ class Resolver:
         hits = [p for p in self.parts if any(cited(p[k], q) for k in FIELDS)]
         # Treat demo codes as hard constraints even when the surrounding words match.
         codes = re.findall(r"\b(?:(?:demo|fig)\s*\d+[a-z]\s*\d+|c\d+)\b", q)
+        if image and re.search(r"\b(?:demo|fig)\b", q) and not any(
+                c.startswith(("demo", "fig")) for c in codes):
+            return [], "Unreadable identifier"
         if codes and not image and len(re.findall(r"\d+", q)) != sum(len(re.findall(r"\d+", x)) for x in codes):
             return [], "Unknown identifier"
         if codes:
@@ -84,12 +88,16 @@ def verify(part):
 def compose(part, query):
     drawing, evidence = verify(part)
     answer = f'{part["name"]} is listed under {part["system"]} as {part["number"]} [1].'
+    mode = "Catalogue"
     if evidence:
         model = TfidfVectorizer()
         vectors = model.fit_transform([s for s, _ in evidence] + [query])
         best = (vectors[:-1] @ vectors[-1].T).toarray().argmax()
-        sentence, source = evidence[best]
-        answer += f' {sentence} [{part["sources"].index(source)+2}]'
+        selected = plan(query, [sentence for sentence, _ in evidence])
+        mode = "Local language model" if selected else "TF-IDF extraction"
+        for index in selected or [best]:
+            sentence, source = evidence[index]
+            answer += f' {sentence} [{part["sources"].index(source)+2}]'
     else:
         answer += " No matching description found."
     if drawing:
@@ -97,7 +105,7 @@ def compose(part, query):
                    f'[{part["sources"].index(drawing)+2}].')
     else:
         answer += " Drawing missing or inconsistent. Check the originals."
-    return dict(answer=answer, preview=drawing and drawing["url"],
+    return dict(answer=answer, mode=mode, preview=drawing and drawing["url"],
                 status="linked" if drawing and evidence else "partial", part=part)
 
 
@@ -139,6 +147,7 @@ class Desk:
         trace.append(f'Retriever · {len(part["sources"])} pages')
         result.update(compose(part, query))
         trace.append("Verifier · " + result["status"])
+        trace.append("Writer · " + result["mode"])
         if compare and compare != rev:
             other = next((p for p in self.index[model, compare].parts if p["key"] == part["key"]), None)
             result["comparison"] = dict(revision=compare, row=other and other["row"],

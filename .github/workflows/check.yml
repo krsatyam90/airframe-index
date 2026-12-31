@@ -20,3 +20,14 @@ jobs:
           trap 'kill $!' EXIT
           curl --retry 40 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8000/scopes
           python smoke.py
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t airframe-index .
+      - run: |
+          docker run -d --name desk -p 127.0.0.1:8000:8000 airframe-index
+          trap 'docker logs desk; docker rm -f desk' EXIT
+          curl --retry 50 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8000/scopes
+          curl --fail --data-binary @example.png 'http://127.0.0.1:8000/lookup?model=787-8&rev=B' | python -c 'import json,sys; result=json.load(sys.stdin); assert result["part"]["number"]=="DEMO-8B-21" and result["status"]=="linked"'
